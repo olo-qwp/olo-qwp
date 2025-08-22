@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>🔞 深夜影院 - 18岁以下禁止进入</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+    :root{ --gold:#ffb400; --bg:#0a0a0a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+        font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;
+        background:#000;
+        color:#fff;
+        overflow-x:hidden;
+    }
+    header{
+        background:#000;
+        border-bottom:2px solid var(--gold);
+        padding:12px 20px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+    .logo{
+        font-size:24px;
+        font-weight:700;
+        background:linear-gradient(45deg,var(--gold),#ff4081);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+    }
+    nav button{
+        margin-left:15px;
+        padding:8px 18px;
+        border:1px solid var(--gold);
+        background:transparent;
+        color:var(--gold);
+        font-size:14px;
+        border-radius:25px;
+        cursor:pointer;
+        transition:.3s;
+    }
+    nav button:hover{
+        background:var(--gold);
+        color:#000;
+    }
+    .hero{
+        position:relative;
+        height:60vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        background:url('https://images.unsplash.com/photo-1502675135487-e971002a6adb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    }
+    .hero::after{
+        content:'';
+        position:absolute;
+        inset:0;
+        background:rgba(0,0,0,.65);
+    }
+    .hero-content{
+        position:relative;
+        text-align:center;
+        z-index:2;
+    }
+    .hero h1{
+        font-size:48px;
+        letter-spacing:2px;
+        margin-bottom:12px;
+        text-shadow:0 0 10px var(--gold);
+    }
+    .hero p{
+        font-size:18px;
+        color:#ccc;
+        margin-bottom:25px;
+    }
+    .hero button{
+        background:var(--gold);
+        color:#000;
+        font-weight:700;
+        font-size:16px;
+        padding:12px 32px;
+        border:none;
+        border-radius:30px;
+        cursor:pointer;
+        transition:.3s;
+    }
+    .hero button:hover{transform:scale(1.05);}
+    .watermark{
+        position:fixed;
+        bottom:10px;
+        right:10px;
+        font-size:12px;
+        color:rgba(255,255,255,.4);
+        pointer-events:none;
+    }
+    .loading{
+        display:none;
+        position:fixed;
+        inset:0;
+        background:#000;
+        z-index:999;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+    }
+    .loading span{
+        color:var(--gold);
+        font-size:20px;
+        margin-top:15px;
+    }
+    .spinner{
+        width:50px;height:50px;
+        border:5px solid #222;
+        border-top:5px solid var(--gold);
+        border-radius:50%;
+        animation:spin 1s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+    <header>
+        <div class="logo">深夜影院</div>
+        <nav>
+            <button onclick="go('vip')">🔞 立即进入</button>
+            <button onclick="go('midnight')">午夜精选</button>
+            <button onclick="go('vip')">VIP通道</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>成年人的秘密花园</h1>
+            <p>未满18岁请立即离开</p>
+            <button onclick="go('hero')">我已满18岁 →</button>
+        </div>
+    </section>
+
+    <!-- 假加载层 -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span>正在解密影片，请稍候…</span>
+    </div>
+
+    <div class="watermark">18+ ONLY</div>
+
+    <script>
+        // 哔哩哔哩的童趣/鬼畜视频链接
+        const targetUrl = "https://www.bilibili.com/video/BV1GJ411x7h7";
+
+        function go(from){
+            // 显示假加载动画
+            document.getElementById('loading').style.display='flex';
+            // 3 秒后跳转
+            setTimeout(()=>{
+                window.location.href = targetUrl;
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+
